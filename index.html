@@ -7,81 +7,143 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>CPU Scheduling Simulator</h1>
-    <p>Enter your processes, choose a scheduling algorithm, and run the simulation to see the Gantt chart
-      and the Completion, Waiting and Turnaround Times. All times are in milliseconds (ms).</p>
+  <header class="app-header">
+    <div class="wrap">
+      <p class="eyebrow">COSC80 · Operating Systems</p>
+      <h1>CPU Scheduling Simulator</h1>
+      <p class="lede">Enter your processes, pick a scheduling algorithm, and run the simulation to get the
+        Gantt chart and each process's Completion, Waiting and Turnaround Time.
+        All times are in milliseconds (ms).</p>
+    </div>
   </header>
 
-  <main>
-    <!-- 1. Process input -->
-    <section class="card">
-      <h2>1. Processes</h2>
-      <table id="process-table">
-        <thead>
-          <tr>
-            <th>Process</th>
-            <th>Arrival Time (ms)</th>
-            <th>Burst Time (ms)</th>
-            <th>Priority</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="process-body"></tbody>
-      </table>
-      <div class="buttons">
-        <button type="button" id="add-btn">+ Add Process</button>
+  <main class="wrap">
+    <div class="setup">
+      <!-- 1. Process input -->
+      <section class="card" aria-labelledby="processes-title">
+        <div class="card-head">
+          <div>
+            <h2 id="processes-title"><span class="step">1</span>Processes</h2>
+            <p class="card-sub">Click any value to edit it. Process IDs are assigned automatically.</p>
+          </div>
+          <span class="pill" id="process-count" aria-live="polite"></span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="input-table" id="process-table">
+            <thead>
+              <tr>
+                <th scope="col">Process</th>
+                <th scope="col">Arrival Time <span class="unit">ms</span></th>
+                <th scope="col">Burst Time <span class="unit">ms</span></th>
+                <th scope="col">Priority <span class="unit">1 = highest</span></th>
+                <th scope="col"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="process-body"></tbody>
+          </table>
+        </div>
+
+        <div class="card-foot">
+          <button type="button" id="add-btn" class="btn btn-ghost">
+            <span aria-hidden="true">+</span> Add process
+          </button>
+          <p class="hint">Arrival ≥ 0 · Burst &gt; 0 · Priority and Time Quantum are whole numbers &gt; 0</p>
+        </div>
+      </section>
+
+      <!-- 2. Algorithm -->
+      <section class="card controls-card" aria-labelledby="algorithm-title">
+        <h2 id="algorithm-title"><span class="step">2</span>Algorithm</h2>
+
+        <fieldset class="algo-list" id="algorithm">
+          <legend class="sr-only">Scheduling algorithm</legend>
+          <label class="algo-option">
+            <input type="radio" name="algorithm" value="fcfs" checked>
+            <span class="algo-name">First Come, First Served <span class="algo-tag">FCFS</span></span>
+            <span class="algo-rule">Earliest arrival runs first, to completion.</span>
+          </label>
+          <label class="algo-option">
+            <input type="radio" name="algorithm" value="sjf">
+            <span class="algo-name">Shortest Job First <span class="algo-tag">SJF</span></span>
+            <span class="algo-rule">Shortest burst among arrived processes. Non-preemptive.</span>
+          </label>
+          <label class="algo-option">
+            <input type="radio" name="algorithm" value="priority">
+            <span class="algo-name">Priority <span class="algo-tag">PRIO</span></span>
+            <span class="algo-rule">Lowest priority number runs first. Non-preemptive.</span>
+          </label>
+          <label class="algo-option">
+            <input type="radio" name="algorithm" value="rr">
+            <span class="algo-name">Round Robin <span class="algo-tag">RR</span></span>
+            <span class="algo-rule">Each process runs up to one time quantum, then requeues.</span>
+          </label>
+        </fieldset>
+
+        <div class="reveal" id="tq-label" data-open="false">
+          <div class="reveal-inner">
+            <label class="field" for="tq">
+              <span class="field-label">Time Quantum</span>
+              <span class="input-suffix">
+                <input type="text" id="tq" inputmode="numeric" autocomplete="off" value="4">
+                <span aria-hidden="true">ms</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div id="errors" class="errors" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="button" id="run-btn" class="btn btn-primary">
+            Run simulation <kbd>Enter</kbd>
+          </button>
+          <div class="actions-row">
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset to sample</button>
+            <button type="button" id="clear-btn" class="btn btn-secondary">Clear results</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shown before the first run -->
+    <section id="empty-state" class="card empty">
+      <div class="empty-chart" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
       </div>
-      <p class="hint">Arrival Time must be 0 or more. Burst Time, Priority and Time Quantum must be whole numbers greater than 0.
-        Priority 1 is the highest.</p>
+      <p><strong>No results yet.</strong> Run a simulation to see the Gantt chart and results.</p>
     </section>
 
-    <!-- 2. Algorithm -->
-    <section class="card">
-      <h2>2. Algorithm</h2>
-      <div class="controls">
-        <label>Algorithm
-          <select id="algorithm">
-            <option value="fcfs">First Come, First Served (FCFS)</option>
-            <option value="sjf">Shortest Job First (SJF, non-preemptive)</option>
-            <option value="priority">Priority (non-preemptive)</option>
-            <option value="rr">Round Robin (RR, preemptive)</option>
-          </select>
-        </label>
-        <label id="tq-label" class="hidden">Time Quantum (ms)
-          <input type="number" id="tq" min="1" step="1" value="4">
-        </label>
+    <!-- 3–5. Output -->
+    <section id="output" class="card output hidden" aria-labelledby="gantt-title">
+      <div class="card-head">
+        <div>
+          <h2 id="gantt-title"><span class="step">3</span>Gantt Chart</h2>
+          <p class="card-sub" id="algo-name"></p>
+        </div>
+        <span class="pill pill-warn" id="stale-badge" hidden>Inputs changed. Run again to update.</span>
       </div>
-      <div class="buttons">
-        <button type="button" id="run-btn" class="primary">Run Simulation</button>
-        <button type="button" id="reset-btn">Reset</button>
-        <button type="button" id="clear-btn">Clear Results</button>
-      </div>
-      <div id="errors" class="errors hidden"></div>
-    </section>
-
-    <!-- 3. Output -->
-    <section id="output" class="card hidden">
-      <h2>3. Gantt Chart <span id="algo-name" class="subtle"></span></h2>
       <div id="gantt" class="gantt"></div>
 
-      <h2>4. Results</h2>
-      <table id="results-table">
-        <thead>
-          <tr>
-            <th>Process</th>
-            <th>AT (ms)</th>
-            <th>BT (ms)</th>
-            <th>Priority</th>
-            <th>CT (ms)</th>
-            <th>TAT (ms)<br><small>CT − AT</small></th>
-            <th>WT (ms)<br><small>TAT − BT</small></th>
-          </tr>
-        </thead>
-        <tbody id="results-body"></tbody>
-      </table>
+      <h2 class="section-title"><span class="step">4</span>Results</h2>
+      <div class="table-scroll">
+        <table class="results-table" id="results-table">
+          <thead>
+            <tr>
+              <th scope="col">Process</th>
+              <th scope="col">AT <span class="unit">ms</span></th>
+              <th scope="col">BT <span class="unit">ms</span></th>
+              <th scope="col">Priority</th>
+              <th scope="col">CT <span class="unit">ms</span></th>
+              <th scope="col">TAT <span class="unit">ms</span><small>CT − AT</small></th>
+              <th scope="col">WT <span class="unit">ms</span><small>TAT − BT</small></th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
 
-      <h2>5. Summary</h2>
+      <h2 class="section-title"><span class="step">5</span>Summary</h2>
       <div id="summary" class="summary"></div>
     </section>
   </main>

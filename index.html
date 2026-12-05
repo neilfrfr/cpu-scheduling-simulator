@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Scheduling Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>CPU Scheduling Simulator</h1>
+    <p>Enter your processes, choose a scheduling algorithm, and run the simulation to see the Gantt chart
+      and the Completion, Waiting and Turnaround Times. All times are in milliseconds (ms).</p>
+  </header>
+
+  <main>
+    <!-- 1. Process input -->
+    <section class="card">
+      <h2>1. Processes</h2>
+      <table id="process-table">
+        <thead>
+          <tr>
+            <th>Process</th>
+            <th>Arrival Time (ms)</th>
+            <th>Burst Time (ms)</th>
+            <th>Priority</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="process-body"></tbody>
+      </table>
+      <div class="buttons">
+        <button type="button" id="add-btn">+ Add Process</button>
+      </div>
+      <p class="hint">Arrival Time must be 0 or more. Burst Time, Priority and Time Quantum must be whole numbers greater than 0.
+        Priority 1 is the highest.</p>
+    </section>
+
+    <!-- 2. Algorithm -->
+    <section class="card">
+      <h2>2. Algorithm</h2>
+      <div class="controls">
+        <label>Algorithm
+          <select id="algorithm">
+            <option value="fcfs">First Come, First Served (FCFS)</option>
+            <option value="sjf">Shortest Job First (SJF, non-preemptive)</option>
+            <option value="priority">Priority (non-preemptive)</option>
+            <option value="rr">Round Robin (RR, preemptive)</option>
+          </select>
+        </label>
+        <label id="tq-label" class="hidden">Time Quantum (ms)
+          <input type="number" id="tq" min="1" step="1" value="4">
+        </label>
+      </div>
+      <div class="buttons">
+        <button type="button" id="run-btn" class="primary">Run Simulation</button>
+        <button type="button" id="reset-btn">Reset</button>
+        <button type="button" id="clear-btn">Clear Results</button>
+      </div>
+      <div id="errors" class="errors hidden"></div>
+    </section>
+
+    <!-- 3. Output -->
+    <section id="output" class="card hidden">
+      <h2>3. Gantt Chart <span id="algo-name" class="subtle"></span></h2>
+      <div id="gantt" class="gantt"></div>
+
+      <h2>4. Results</h2>
+      <table id="results-table">
+        <thead>
+          <tr>
+            <th>Process</th>
+            <th>AT (ms)</th>
+            <th>BT (ms)</th>
+            <th>Priority</th>
+            <th>CT (ms)</th>
+            <th>TAT (ms)<br><small>CT − AT</small></th>
+            <th>WT (ms)<br><small>TAT − BT</small></th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+
+      <h2>5. Summary</h2>
+      <div id="summary" class="summary"></div>
+    </section>
+  </main>
+
+  <script src="js/scheduler.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

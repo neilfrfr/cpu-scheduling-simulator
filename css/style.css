@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f5f8;
+  color: #1f2933;
+}
+
+header {
+  background: #1e3a5f;
+  color: #fff;
+  padding: 24px 32px;
+}
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; max-width: 760px; opacity: 0.9; }
+
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.card h2 { margin-top: 0; font-size: 1.15rem; color: #1e3a5f; }
+.card h2:not(:first-child) { margin-top: 28px; }
+.subtle { font-weight: normal; color: #6b7280; font-size: 0.95rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #d9dee5; padding: 8px 10px; text-align: center; }
+th { background: #eef2f7; font-weight: 600; }
+th small { font-weight: normal; color: #6b7280; }
+
+td input {
+  width: 100%;
+  max-width: 110px;
+  padding: 6px;
+  border: 1px solid #c4cbd4;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+td input.invalid { border-color: #d64545; background: #fdecec; }
+
+.controls { display: flex; gap: 24px; flex-wrap: wrap; }
+.controls label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.controls select, .controls input { padding: 8px; font-size: 0.95rem; border: 1px solid #c4cbd4; border-radius: 4px; }
+
+.buttons { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+button {
+  padding: 8px 16px;
+  border: 1px solid #c4cbd4;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+button:hover { background: #f0f3f7; }
+button.primary { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+button.primary:hover { background: #2a4f7f; }
+button.remove { color: #b42318; border-color: #f1b9b4; padding: 4px 10px; }
+
+.hint { color: #6b7280; font-size: 0.85rem; margin-bottom: 0; }
+
+.errors {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: #fdecec;
+  border: 1px solid #f1b9b4;
+  border-radius: 4px;
+  color: #b42318;
+}
+.errors ul { margin: 0; padding-left: 18px; }
+
+.hidden { display: none !important; }
+
+/* Gantt chart */
+.gantt { overflow-x: auto; padding: 0 24px 28px; }
+.gantt-row { display: flex; width: 100%; min-width: 600px; }
+.gantt-block {
+  position: relative;
+  height: 52px;
+  min-width: 46px;
+  border: 1px solid #fff;
+  color: #fff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gantt-block.idle {
+  background: repeating-linear-gradient(45deg, #e5e7eb, #e5e7eb 6px, #d1d5db 6px, #d1d5db 12px);
+  color: #4b5563;
+}
+.gantt-time {
+  position: absolute;
+  bottom: -22px;
+  font-size: 0.8rem;
+  color: #374151;
+  font-weight: normal;
+  white-space: nowrap;
+}
+.gantt-time.start { left: -1px; transform: translateX(-50%); }
+.gantt-time.end { right: -1px; transform: translateX(50%); }
+
+/* Summary */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.summary-item { background: #eef2f7; border-radius: 6px; padding: 12px 14px; }
+.summary-item .label { font-size: 0.85rem; color: #4b5563; }
+.summary-item .value { font-size: 1.35rem; font-weight: 700; color: #1e3a5f; margin-top: 4px; }
+.summary-item .formula { font-size: 0.8rem; color: #6b7280; margin-top: 4px; }

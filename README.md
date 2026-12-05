@@ -14,6 +14,7 @@ Open `index.html` in any browser for the landing page, or `simulator.html` to go
 - `js/scheduler.js`: the four scheduling algorithms and the CT/TAT/WT calculations (no UI code)
 - `js/app.js`: input table, validation, Gantt chart and results display
 - `js/landing.js`: draws the landing page charts with the real scheduler
+- `js/transitions.js`: fade between the landing page and the simulator
 - `tests/`: test datasets and expected answers
 
 ## Rules implemented

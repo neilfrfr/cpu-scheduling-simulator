@@ -85,7 +85,7 @@ main { padding-bottom: 48px; }
   margin-bottom: 20px;
 }
 @media (max-width: 900px) {
-  .setup { grid-template-columns: 1fr; }
+  .setup { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Cards ---------- */
@@ -114,7 +114,7 @@ main { padding-bottom: 48px; }
   letter-spacing: -0.01em;
 }
 .controls-card h2 { margin-bottom: 14px; }
-.section-title { margin: 32px 0 14px; }
+.card .section-title { margin: 32px 0 14px; }
 .card-sub { margin: 4px 0 0 34px; color: var(--muted); font-size: 0.88rem; }
 
 .step {

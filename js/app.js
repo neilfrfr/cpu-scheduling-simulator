@@ -4,15 +4,7 @@
  * The scheduling itself happens in scheduler.js.
  */
 
-// Sample data from the project guidelines.
-const SAMPLE_DATA = [
-  { at: 0, bt: 15, priority: 3 },
-  { at: 1, bt: 8, priority: 2 },
-  { at: 2, bt: 6, priority: 1 },
-  { at: 3, bt: 10, priority: 4 },
-  { at: 4, bt: 12, priority: 5 },
-  { at: 6, bt: 7, priority: 2 }
-];
+// SAMPLE_DATA, COLORS and colorFor() come from data.js.
 
 const ALGORITHM_NAMES = {
   fcfs: "First Come, First Served",
@@ -20,10 +12,6 @@ const ALGORITHM_NAMES = {
   priority: "Priority (non-preemptive)",
   rr: "Round Robin (preemptive)"
 };
-
-// One color per process. The same color is used in the input table, the Gantt chart and the results.
-const COLORS = ["#3b5bdb", "#2f9e44", "#e8590c", "#9c36b5", "#c92a2a", "#0c8599",
-                "#d6336c", "#5c940d", "#6741d9", "#b35c00", "#087f5b", "#1971c2"];
 
 const FIELD_LABELS = { at: "Arrival Time", bt: "Burst Time", priority: "Priority" };
 
@@ -39,6 +27,7 @@ const errorsBox = document.getElementById("errors");
 const outputSection = document.getElementById("output");
 const emptyState = document.getElementById("empty-state");
 const staleBadge = document.getElementById("stale-badge");
+const freshBadge = document.getElementById("fresh-badge");
 
 // True after the user has pressed Run once with errors. From then on, the error list updates while they type.
 let showLiveErrors = false;
@@ -68,11 +57,6 @@ function syncAlgorithmUI() {
 }
 
 /* ---------- Process table ---------- */
-
-function colorFor(id) {
-  const num = Number(id.slice(1));
-  return COLORS[(num - 1) % COLORS.length];
-}
 
 function makeInput(field, value) {
   const input = document.createElement("input");
@@ -295,14 +279,15 @@ function renderResults(results) {
 }
 
 function renderSummary(summary, count) {
+  // The two averages come first and are shown larger (is-key).
   const items = [
+    { label: "Average Waiting Time (AWT)", value: summary.awt, formula: summary.twt + " ÷ " + count, key: true },
+    { label: "Average Turnaround Time (ATAT)", value: summary.atat, formula: summary.ttat + " ÷ " + count, key: true },
     { label: "Total Waiting Time (TWT)", value: summary.twt, formula: "Sum of all WT" },
-    { label: "Average Waiting Time (AWT)", value: summary.awt, formula: summary.twt + " ÷ " + count },
-    { label: "Total Turnaround Time (TTAT)", value: summary.ttat, formula: "Sum of all TAT" },
-    { label: "Average Turnaround Time (ATAT)", value: summary.atat, formula: summary.ttat + " ÷ " + count }
+    { label: "Total Turnaround Time (TTAT)", value: summary.ttat, formula: "Sum of all TAT" }
   ];
   document.getElementById("summary").innerHTML = items.map(function (item) {
-    return '<div class="summary-item">' +
+    return '<div class="summary-item' + (item.key ? " is-key" : "") + '">' +
       '<div class="label">' + item.label + "</div>" +
       '<div class="value">' + item.value.toFixed(2) + "<small>ms</small></div>" +
       '<div class="formula">' + item.formula + "</div>" +
@@ -313,6 +298,7 @@ function renderSummary(summary, count) {
 function setStale(stale) {
   outputSection.dataset.stale = String(stale);
   staleBadge.hidden = !stale;
+  freshBadge.hidden = stale;
 }
 
 function showOutput() {

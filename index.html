@@ -3,152 +3,197 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CPU Scheduling Simulator</title>
+  <title>CPU Scheduling Simulator · COSC80</title>
+  <meta name="description" content="A browser-based simulator for FCFS, SJF, Priority and Round Robin CPU scheduling, with Gantt charts and per-process CT, TAT and WT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-  <header class="app-header">
-    <div class="wrap">
-      <p class="eyebrow">COSC80 · Operating Systems</p>
-      <h1>CPU Scheduling Simulator</h1>
-      <p class="lede">Enter your processes, pick a scheduling algorithm, and run the simulation to get the
-        Gantt chart and each process's Completion, Waiting and Turnaround Time.
-        All times are in milliseconds (ms).</p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="setup">
-      <!-- 1. Process input -->
-      <section class="card" aria-labelledby="processes-title">
-        <div class="card-head">
-          <div>
-            <h2 id="processes-title"><span class="step">1</span>Processes</h2>
-            <p class="card-sub">Click any value to edit it. Process IDs are assigned automatically.</p>
-          </div>
-          <span class="pill" id="process-count" aria-live="polite"></span>
-        </div>
-
-        <div class="table-scroll">
-          <table class="input-table" id="process-table">
-            <thead>
-              <tr>
-                <th scope="col">Process</th>
-                <th scope="col">Arrival Time <span class="unit">ms</span></th>
-                <th scope="col">Burst Time <span class="unit">ms</span></th>
-                <th scope="col">Priority <span class="unit">1 = highest</span></th>
-                <th scope="col"><span class="sr-only">Remove</span></th>
-              </tr>
-            </thead>
-            <tbody id="process-body"></tbody>
-          </table>
-        </div>
-
-        <div class="card-foot">
-          <button type="button" id="add-btn" class="btn btn-ghost">
-            <span aria-hidden="true">+</span> Add process
-          </button>
-          <p class="hint">Arrival ≥ 0 · Burst &gt; 0 · Priority and Time Quantum are whole numbers &gt; 0</p>
-        </div>
-      </section>
-
-      <!-- 2. Algorithm -->
-      <section class="card controls-card" aria-labelledby="algorithm-title">
-        <h2 id="algorithm-title"><span class="step">2</span>Algorithm</h2>
-
-        <fieldset class="algo-list" id="algorithm">
-          <legend class="sr-only">Scheduling algorithm</legend>
-          <label class="algo-option">
-            <input type="radio" name="algorithm" value="fcfs" checked>
-            <span class="algo-name">First Come, First Served <span class="algo-tag">FCFS</span></span>
-            <span class="algo-rule">Earliest arrival runs first, to completion.</span>
-          </label>
-          <label class="algo-option">
-            <input type="radio" name="algorithm" value="sjf">
-            <span class="algo-name">Shortest Job First <span class="algo-tag">SJF</span></span>
-            <span class="algo-rule">Shortest burst among arrived processes. Non-preemptive.</span>
-          </label>
-          <label class="algo-option">
-            <input type="radio" name="algorithm" value="priority">
-            <span class="algo-name">Priority <span class="algo-tag">PRIO</span></span>
-            <span class="algo-rule">Lowest priority number runs first. Non-preemptive.</span>
-          </label>
-          <label class="algo-option">
-            <input type="radio" name="algorithm" value="rr">
-            <span class="algo-name">Round Robin <span class="algo-tag">RR</span></span>
-            <span class="algo-rule">Each process runs up to one time quantum, then requeues.</span>
-          </label>
-        </fieldset>
-
-        <div class="reveal" id="tq-label" data-open="false">
-          <div class="reveal-inner">
-            <label class="field" for="tq">
-              <span class="field-label">Time Quantum</span>
-              <span class="input-suffix">
-                <input type="text" id="tq" inputmode="numeric" autocomplete="off" value="4">
-                <span aria-hidden="true">ms</span>
-              </span>
-            </label>
-          </div>
-        </div>
-
-        <div id="errors" class="errors" role="alert" hidden></div>
-
-        <div class="actions">
-          <button type="button" id="run-btn" class="btn btn-primary">
-            Run simulation <kbd>Enter</kbd>
-          </button>
-          <div class="actions-row">
-            <button type="button" id="reset-btn" class="btn btn-secondary">Reset to sample</button>
-            <button type="button" id="clear-btn" class="btn btn-secondary">Clear results</button>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Shown before the first run -->
-    <section id="empty-state" class="card empty">
-      <div class="empty-chart" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a href="index.html" class="wordmark"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="3" width="7" height="3" rx="1"/><rect x="9" y="3" width="6" height="3" rx="1" opacity=".55"/><rect x="1" y="10" width="4" height="3" rx="1" opacity=".55"/><rect x="6" y="10" width="9" height="3" rx="1"/></svg></span>Sched/Sim</a>
+      <div class="topnav-links">
+        <a href="#algorithms" class="nav-link hide-sm">Algorithms</a>
+        <a href="#rules" class="nav-link hide-sm">Rules</a>
+        <a href="#how-it-works" class="nav-link hide-sm">How it works</a>
+        <a href="simulator.html" class="btn btn-primary btn-sm">Open simulator</a>
       </div>
-      <p><strong>No results yet.</strong> Run a simulation to see the Gantt chart and results.</p>
+    </div>
+  </nav>
+
+  <main class="landing">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="badge badge-secondary">COSC80 · Operating Systems</span>
+        <h1 class="hero-title">See how the CPU <span class="text-muted">decides</span></h1>
+        <p class="hero-lede">Enter processes, pick FCFS, SJF, Priority or Round Robin, and get the Gantt chart plus
+          Completion, Turnaround and Waiting Time for every process.</p>
+        <div class="hero-actions">
+          <a href="simulator.html" class="btn btn-primary btn-lg">Open simulator</a>
+          <a href="#how-it-works" class="btn btn-outline btn-lg">How it works</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="card hero-card">
+          <div class="hero-card-head">
+            <span class="hero-card-label">Gantt chart · sample data</span>
+            <span class="badge status status-ok" id="hero-status"><span class="dot" aria-hidden="true"></span>FCFS</span>
+          </div>
+          <div id="hero-gantt" class="gantt hero-gantt" role="img" aria-label="Gantt chart of the sample processes under FCFS"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- 3–5. Output -->
-    <section id="output" class="card output hidden" aria-labelledby="gantt-title">
-      <div class="card-head">
-        <div>
-          <h2 id="gantt-title"><span class="step">3</span>Gantt Chart</h2>
-          <p class="card-sub" id="algo-name"></p>
+    <!-- 01 Algorithms -->
+    <section id="algorithms" class="block">
+      <p class="kicker">Algorithms</p>
+      <h2 class="block-title">Four algorithms</h2>
+      <p class="block-lede">The same six sample processes, scheduled four ways. Each strip is drawn by the
+        simulator's own scheduling code.</p>
+
+      <div class="grid-4">
+        <article class="card algo-card">
+          <span class="algo-tag">FCFS</span>
+          <h3>First Come, First Served</h3>
+          <p>Earliest arrival runs first, to completion.</p>
+          <div class="strip" data-algorithm="fcfs"></div>
+        </article>
+        <article class="card algo-card">
+          <span class="algo-tag">SJF</span>
+          <h3>Shortest Job First</h3>
+          <p>Shortest burst among arrived processes. Non-preemptive.</p>
+          <div class="strip" data-algorithm="sjf"></div>
+        </article>
+        <article class="card algo-card">
+          <span class="algo-tag">PRIO</span>
+          <h3>Priority</h3>
+          <p>Lowest priority number runs first. Non-preemptive.</p>
+          <div class="strip" data-algorithm="priority"></div>
+        </article>
+        <article class="card algo-card">
+          <span class="algo-tag">RR</span>
+          <h3>Round Robin</h3>
+          <p>Each process runs up to one time quantum, then requeues.</p>
+          <div class="strip" data-algorithm="rr" data-tq="4"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 Rules -->
+    <section id="rules" class="block">
+      <p class="kicker">Rules</p>
+      <h2 class="block-title">Rules we follow</h2>
+      <ol class="grid-2 rules">
+        <li class="card rule">
+          <span class="step">01</span>
+          <p>Ties in FCFS, SJF and Priority go to the earlier arrival time, then the lower process ID.</p>
+        </li>
+        <li class="card rule">
+          <span class="step">02</span>
+          <p>Priority 1 is the highest priority.</p>
+        </li>
+        <li class="card rule">
+          <span class="step">03</span>
+          <p>Round Robin: processes arriving during a quantum, or exactly when it ends, join the ready queue
+            before the preempted process is requeued.</p>
+        </li>
+        <li class="card rule">
+          <span class="step">04</span>
+          <div>
+            <p>Idle CPU time is shown as an Idle block in the Gantt chart.</p>
+            <div class="idle-sample" aria-hidden="true">Idle</div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 03 The numbers -->
+    <section class="block">
+      <p class="kicker">Results</p>
+      <h2 class="block-title">The numbers</h2>
+      <div class="grid-4">
+        <div class="card formula">
+          <span class="formula-label">Turnaround Time</span>
+          <span class="formula-eq"><span class="formula-key">TAT</span> = CT − AT</span>
         </div>
-        <span class="pill pill-warn" id="stale-badge" hidden>Inputs changed. Run again to update.</span>
+        <div class="card formula">
+          <span class="formula-label">Waiting Time</span>
+          <span class="formula-eq"><span class="formula-key">WT</span> = TAT − BT</span>
+        </div>
+        <div class="card formula">
+          <span class="formula-label">Average Waiting Time</span>
+          <span class="formula-eq"><span class="formula-key">AWT</span> = ΣWT ÷ n</span>
+        </div>
+        <div class="card formula">
+          <span class="formula-label">Average Turnaround Time</span>
+          <span class="formula-eq"><span class="formula-key">ATAT</span> = ΣTAT ÷ n</span>
+        </div>
       </div>
-      <div id="gantt" class="gantt"></div>
+      <p class="note">All times are in ms. Averages are shown to two decimal places.</p>
+    </section>
 
-      <h2 class="section-title"><span class="step">4</span>Results</h2>
-      <div class="table-scroll">
-        <table class="results-table" id="results-table">
-          <thead>
-            <tr>
-              <th scope="col">Process</th>
-              <th scope="col">AT <span class="unit">ms</span></th>
-              <th scope="col">BT <span class="unit">ms</span></th>
-              <th scope="col">Priority</th>
-              <th scope="col">CT <span class="unit">ms</span></th>
-              <th scope="col">TAT <span class="unit">ms</span><small>CT − AT</small></th>
-              <th scope="col">WT <span class="unit">ms</span><small>TAT − BT</small></th>
-            </tr>
-          </thead>
-          <tbody id="results-body"></tbody>
-        </table>
+    <!-- 04 How it works -->
+    <section id="how-it-works" class="block">
+      <p class="kicker">How it works</p>
+      <h2 class="block-title">Three steps</h2>
+      <ol class="grid-3 steps">
+        <li class="card">
+          <span class="step">01</span>
+          <h3>Enter processes</h3>
+          <p>Arrival time, burst time and priority for each process. IDs P1, P2, … are assigned for you.</p>
+        </li>
+        <li class="card">
+          <span class="step">02</span>
+          <h3>Choose an algorithm</h3>
+          <p>FCFS, SJF, Priority or Round Robin. Round Robin also asks for a time quantum.</p>
+        </li>
+        <li class="card">
+          <span class="step">03</span>
+          <h3>Run and read</h3>
+          <p>Get the Gantt chart, each process's CT, TAT and WT, and the totals and averages.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="block">
+      <div class="card cta">
+        <h2 class="cta-title">Ready to schedule?</h2>
+        <p class="cta-lede">Open the simulator, load the sample, and press Enter.</p>
+        <a href="simulator.html" class="btn btn-primary btn-lg">Open simulator</a>
       </div>
-
-      <h2 class="section-title"><span class="step">5</span>Summary</h2>
-      <div id="summary" class="summary"></div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="wordmark"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="3" width="7" height="3" rx="1"/><rect x="9" y="3" width="6" height="3" rx="1" opacity=".55"/><rect x="1" y="10" width="4" height="3" rx="1" opacity=".55"/><rect x="6" y="10" width="9" height="3" rx="1"/></svg></span>Sched/Sim</div>
+        <p>CPU Scheduling Simulator · COSC80 Operating Systems</p>
+      </div>
+      <div>
+        <p class="footer-label">Team</p>
+        <ul class="team">
+          <li>Member 1</li>
+          <li>Member 2</li>
+          <li>Member 3</li>
+          <li>Member 4</li>
+        </ul>
+      </div>
+      <div class="footer-right">
+        <p class="footer-label">Runs anywhere</p>
+        <p>Runs in your browser. No install needed.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
   <script src="js/scheduler.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>

@@ -23,10 +23,10 @@
 
   <main class="page">
     <header class="page-head">
-      <span class="badge">COSC80 · Operating Systems</span>
       <h1>CPU Scheduling Simulator</h1>
       <p class="lede">Enter your processes, pick a scheduling algorithm and run it to get the Gantt chart and each
-        process's Completion, Turnaround and Waiting Time. All times are in milliseconds (ms).</p>
+        process's Completion, Turnaround and Waiting Time. All times are in milliseconds (ms).
+        A COSC80 Operating Systems project.</p>
     </header>
 
     <div class="workbench">
@@ -35,7 +35,7 @@
         <!-- 01 Processes -->
         <section class="card" aria-labelledby="processes-title">
           <div class="card-head">
-            <h2 id="processes-title"><span class="step">01</span>Processes</h2>
+            <h2 id="processes-title"><span class="step">1</span>Processes</h2>
             <span class="badge badge-secondary" id="process-count" aria-live="polite"></span>
           </div>
           <p class="card-sub">Click any value to edit it. Process IDs are assigned automatically.</p>
@@ -57,7 +57,7 @@
 
           <div class="card-foot">
             <button type="button" id="add-btn" class="btn btn-ghost">
-              <span aria-hidden="true">+</span> Add process
+              <svg class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add process
             </button>
             <p class="hint">Arrival ≥ 0 · Burst &gt; 0 · Priority 1 = highest</p>
           </div>
@@ -65,7 +65,7 @@
 
         <!-- 02 Algorithm -->
         <section class="card" aria-labelledby="algorithm-title">
-          <h2 id="algorithm-title" class="card-title"><span class="step">02</span>Algorithm</h2>
+          <h2 id="algorithm-title" class="card-title"><span class="step">2</span>Algorithm</h2>
 
           <fieldset class="algo-list" id="algorithm">
             <legend class="sr-only">Scheduling algorithm</legend>
@@ -130,7 +130,6 @@
         <section id="output" class="output hidden" aria-labelledby="algo-name">
           <div class="output-head">
             <div>
-              <p class="output-kicker">Results</p>
               <h2 id="algo-name" class="output-title"></h2>
             </div>
             <span class="badge status status-ok" id="fresh-badge"><span class="dot" aria-hidden="true"></span>Up to date</span>
@@ -140,20 +139,20 @@
           <!-- 03 Gantt -->
           <div class="gantt-wrap">
             <section class="card" aria-labelledby="gantt-title">
-              <h3 id="gantt-title" class="card-title"><span class="step">03</span>Gantt Chart</h3>
+              <h3 id="gantt-title" class="card-title">Gantt Chart</h3>
               <div id="gantt" class="gantt"></div>
             </section>
           </div>
 
           <!-- 04 Summary -->
           <section aria-labelledby="summary-title">
-            <h3 id="summary-title" class="section-title"><span class="step">04</span>Summary</h3>
+            <h3 id="summary-title" class="section-title">Summary</h3>
             <div id="summary" class="summary"></div>
           </section>
 
           <!-- 05 Results -->
           <section class="card" aria-labelledby="results-title">
-            <h3 id="results-title" class="card-title"><span class="step">05</span>Results</h3>
+            <h3 id="results-title" class="card-title">Results</h3>
             <div class="table-scroll">
               <table class="results-table" id="results-table">
                 <thead>

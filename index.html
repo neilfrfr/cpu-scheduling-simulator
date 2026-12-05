@@ -25,33 +25,29 @@
   </nav>
 
   <main class="landing">
-    <!-- Hero -->
     <section class="hero">
       <div class="hero-copy">
-        <span class="badge badge-secondary">COSC80 · Operating Systems</span>
         <h1 class="hero-title">See how the CPU <span class="text-muted">decides</span></h1>
         <p class="hero-lede">Enter processes, pick FCFS, SJF, Priority or Round Robin, and get the Gantt chart plus
-          Completion, Turnaround and Waiting Time for every process.</p>
+          Completion, Turnaround and Waiting Time for every process. Built for COSC80 Operating Systems.</p>
         <div class="hero-actions">
           <a href="simulator.html" class="btn btn-primary btn-lg">Open simulator</a>
           <a href="#how-it-works" class="btn btn-outline btn-lg">How it works</a>
         </div>
       </div>
 
-      <div class="hero-visual">
+      <figure class="hero-visual">
         <div class="card hero-card">
-          <div class="hero-card-head">
-            <span class="hero-card-label">Gantt chart · sample data</span>
-            <span class="badge status status-ok" id="hero-status"><span class="dot" aria-hidden="true"></span>FCFS</span>
-          </div>
+          <figcaption class="hero-card-head">
+            <span class="hero-card-label">Sample data, First Come, First Served</span>
+            <span class="badge" id="hero-status">6 processes</span>
+          </figcaption>
           <div id="hero-gantt" class="gantt hero-gantt" role="img" aria-label="Gantt chart of the sample processes under FCFS"></div>
         </div>
-      </div>
+      </figure>
     </section>
 
-    <!-- 01 Algorithms -->
     <section id="algorithms" class="block">
-      <p class="kicker">Algorithms</p>
       <h2 class="block-title">Four algorithms</h2>
       <p class="block-lede">The same six sample processes, scheduled four ways. Each strip is drawn by the
         simulator's own scheduling code.</p>
@@ -84,87 +80,66 @@
       </div>
     </section>
 
-    <!-- 02 Rules -->
-    <section id="rules" class="block">
-      <p class="kicker">Rules</p>
-      <h2 class="block-title">Rules we follow</h2>
-      <ol class="grid-2 rules">
-        <li class="card rule">
-          <span class="step">01</span>
-          <p>Ties in FCFS, SJF and Priority go to the earlier arrival time, then the lower process ID.</p>
-        </li>
-        <li class="card rule">
-          <span class="step">02</span>
-          <p>Priority 1 is the highest priority.</p>
-        </li>
-        <li class="card rule">
-          <span class="step">03</span>
-          <p>Round Robin: processes arriving during a quantum, or exactly when it ends, join the ready queue
-            before the preempted process is requeued.</p>
-        </li>
-        <li class="card rule">
-          <span class="step">04</span>
-          <div>
-            <p>Idle CPU time is shown as an Idle block in the Gantt chart.</p>
-            <div class="idle-sample" aria-hidden="true">Idle</div>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- 03 The numbers -->
-    <section class="block">
-      <p class="kicker">Results</p>
-      <h2 class="block-title">The numbers</h2>
-      <div class="grid-4">
-        <div class="card formula">
-          <span class="formula-label">Turnaround Time</span>
-          <span class="formula-eq"><span class="formula-key">TAT</span> = CT − AT</span>
-        </div>
-        <div class="card formula">
-          <span class="formula-label">Waiting Time</span>
-          <span class="formula-eq"><span class="formula-key">WT</span> = TAT − BT</span>
-        </div>
-        <div class="card formula">
-          <span class="formula-label">Average Waiting Time</span>
-          <span class="formula-eq"><span class="formula-key">AWT</span> = ΣWT ÷ n</span>
-        </div>
-        <div class="card formula">
-          <span class="formula-label">Average Turnaround Time</span>
-          <span class="formula-eq"><span class="formula-key">ATAT</span> = ΣTAT ÷ n</span>
-        </div>
+    <section id="rules" class="block split">
+      <div>
+        <h2 class="block-title">Rules we follow</h2>
+        <p class="block-lede">Where the textbook leaves a choice, the simulator always makes the same one.</p>
       </div>
-      <p class="note">All times are in ms. Averages are shown to two decimal places.</p>
+      <ul class="rules">
+        <li><strong>Ties</strong> in FCFS, SJF and Priority go to the earlier arrival time, then the lower process ID.</li>
+        <li><strong>Priority 1</strong> is the highest priority.</li>
+        <li><strong>Round Robin:</strong> processes arriving during a quantum, or exactly when it ends, join the ready
+          queue before the preempted process is requeued.</li>
+        <li class="rule-idle"><span><strong>Idle CPU time</strong> is shown as an Idle block in the Gantt chart.</span>
+          <span class="idle-sample" aria-hidden="true">Idle</span></li>
+      </ul>
     </section>
 
-    <!-- 04 How it works -->
+    <section class="block">
+      <h2 class="block-title">The numbers</h2>
+      <p class="block-lede">All times are in ms. Averages are shown to two decimal places.</p>
+      <dl class="formulas">
+        <div>
+          <dt>Turnaround Time</dt>
+          <dd><span class="formula-key">TAT</span> = CT − AT</dd>
+        </div>
+        <div>
+          <dt>Waiting Time</dt>
+          <dd><span class="formula-key">WT</span> = TAT − BT</dd>
+        </div>
+        <div>
+          <dt>Average Waiting Time</dt>
+          <dd><span class="formula-key">AWT</span> = ΣWT ÷ n</dd>
+        </div>
+        <div>
+          <dt>Average Turnaround Time</dt>
+          <dd><span class="formula-key">ATAT</span> = ΣTAT ÷ n</dd>
+        </div>
+      </dl>
+    </section>
+
     <section id="how-it-works" class="block">
-      <p class="kicker">How it works</p>
       <h2 class="block-title">Three steps</h2>
-      <ol class="grid-3 steps">
-        <li class="card">
-          <span class="step">01</span>
+      <ol class="steps">
+        <li>
           <h3>Enter processes</h3>
           <p>Arrival time, burst time and priority for each process. IDs P1, P2, … are assigned for you.</p>
         </li>
-        <li class="card">
-          <span class="step">02</span>
+        <li>
           <h3>Choose an algorithm</h3>
           <p>FCFS, SJF, Priority or Round Robin. Round Robin also asks for a time quantum.</p>
         </li>
-        <li class="card">
-          <span class="step">03</span>
+        <li>
           <h3>Run and read</h3>
           <p>Get the Gantt chart, each process's CT, TAT and WT, and the totals and averages.</p>
         </li>
       </ol>
     </section>
 
-    <!-- Closing CTA -->
     <section class="block">
       <div class="card cta">
         <h2 class="cta-title">Ready to schedule?</h2>
-        <p class="cta-lede">Open the simulator, load the sample, and press Enter.</p>
+        <p class="cta-lede">The sample processes are already loaded. Press Enter to run them.</p>
         <a href="simulator.html" class="btn btn-primary btn-lg">Open simulator</a>
       </div>
     </section>

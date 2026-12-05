@@ -12,6 +12,7 @@
 
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 48px;
   padding: clamp(56px, 9vw, 104px) 0 clamp(40px, 6vw, 72px);
@@ -19,16 +20,17 @@
 }
 .hero-copy { display: grid; justify-items: center; max-width: 760px; }
 .hero-title {
-  margin: 20px 0 16px;
+  margin: 0 0 16px;
+  text-wrap: balance;
   font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
-.hero-lede { margin: 0 0 32px; max-width: 600px; font-size: clamp(15px, 1.6vw, 18px); color: var(--muted-foreground); }
+.hero-lede { margin: 0 0 32px; max-width: 60ch; text-wrap: pretty; font-size: clamp(15px, 1.6vw, 18px); color: var(--muted-foreground); }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-.hero-visual { width: 100%; max-width: 900px; text-align: left; }
+.hero-visual { width: 100%; max-width: 900px; margin: 0; text-align: left; }
 .hero-card { padding: 20px 20px 4px; }
 .hero-card-head {
   display: flex;
@@ -39,38 +41,38 @@
   margin-bottom: 24px;
 }
 .hero-card-label { font-size: 14px; font-weight: 500; }
+.hero-card-head .badge { color: var(--muted-foreground); font-family: var(--mono); font-weight: 400; }
 .hero-gantt { padding: 4px 20px 36px; }
-.hero-gantt .gantt-row { min-width: 420px; }
-.hero-gantt .gantt-block { min-width: 34px; }
+.hero-gantt .gantt-row { min-width: 0; }
+.hero-gantt .gantt-block { min-width: 26px; }
 
 /* ---------- Content blocks ---------- */
 
-.block { padding: 56px 0; border-top: 1px solid var(--border); }
-.kicker { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--muted-foreground); }
+.block { padding: 72px 0 64px; border-top: 1px solid var(--border); }
 .block-title {
   margin: 0 0 8px;
   font-size: clamp(1.75rem, 3.5vw, 2.25rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
-.block-lede { margin: 0; max-width: 600px; color: var(--muted-foreground); font-size: 15px; }
+.block-lede { margin: 0; max-width: 60ch; color: var(--muted-foreground); font-size: 15px; text-wrap: pretty; }
 .block-title + .grid-4,
-.block-title + .grid-2,
-.block-title + .grid-3 { margin-top: 28px; }
-.block-lede + .grid-4 { margin-top: 28px; }
+.block-lede + .grid-4,
+.block-lede + .formulas,
+.block-title + .steps { margin-top: 32px; }
 
-.grid-2, .grid-3, .grid-4 { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-4 { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 720px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
-}
+@media (max-width: 600px) { .grid-4 { grid-template-columns: minmax(0, 1fr); } }
 
 .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .card p { margin: 0; color: var(--muted-foreground); font-size: 14px; }
+
+/* Heading on the left, content on the right */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 
 /* ---------- Algorithm cards ---------- */
 
@@ -104,16 +106,25 @@
   .algo-card:hover { border-color: #3f3f46; }
 }
 
-/* ---------- Rules ---------- */
+/* ---------- Rules: plain divided list ---------- */
 
-.rule { display: flex; gap: 14px; padding: 20px; }
-.rule p { color: var(--foreground); font-size: 14px; }
+.rules { margin: 0; padding: 0; list-style: none; }
+.rules li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+.rules li:first-child { padding-top: 4px; }
+.rules li:last-child { border-bottom: 0; }
+.rules strong { color: var(--foreground); font-weight: 500; }
+.rule-idle { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .idle-sample {
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 160px;
+  width: 120px;
   height: 24px;
-  margin-top: 12px;
   border-radius: var(--radius-sm);
   font-family: var(--mono);
   font-size: 11px;
@@ -121,18 +132,67 @@
   background: repeating-linear-gradient(-45deg, #18181b, #18181b 5px, #27272a 5px, #27272a 10px);
 }
 
-/* ---------- Formulas ---------- */
+/* ---------- Formulas: one bordered row ---------- */
 
-.formula { display: grid; gap: 10px; padding: 20px; }
-.formula-label { font-size: 13px; color: var(--muted-foreground); }
-.formula-eq { font-family: var(--mono); font-size: 18px; font-weight: 500; white-space: nowrap; color: var(--muted-foreground); }
+.formulas {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.formulas > div { padding: 20px; border-left: 1px solid var(--border); }
+.formulas > div:first-child { border-left: 0; }
+.formulas dt { font-size: 13px; color: var(--muted-foreground); }
+.formulas dd {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 18px;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
 .formula-key { color: var(--foreground); font-weight: 600; }
-.note { margin: 16px 0 0; color: var(--muted-foreground); font-size: 13px; }
+@media (max-width: 1000px) {
+  .formulas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formulas > div:nth-child(3) { border-left: 0; }
+  .formulas > div:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+@media (max-width: 520px) {
+  .formulas { grid-template-columns: minmax(0, 1fr); }
+  .formulas > div { border-left: 0; }
+  .formulas > div + div { border-top: 1px solid var(--border); }
+}
 
-/* ---------- Steps ---------- */
+/* ---------- Steps: the order matters, so they keep numbers ---------- */
 
-.steps .card { padding: 20px; }
-.steps .step { margin-bottom: 14px; }
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.steps li { counter-increment: step; padding-top: 20px; border-top: 1px solid var(--border); }
+.steps li::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.steps h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.steps p { margin: 0; color: var(--muted-foreground); font-size: 14px; text-wrap: pretty; }
+@media (max-width: 720px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 0; } .steps li { padding-bottom: 20px; } }
 
 /* ---------- Closing CTA ---------- */
 
@@ -151,7 +211,7 @@
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
-.cta .cta-lede { margin: 0 0 24px; font-size: 15px; }
+.cta .cta-lede { margin: 0 0 24px; font-size: 15px; color: var(--muted-foreground); }
 
 /* ---------- Footer ---------- */
 

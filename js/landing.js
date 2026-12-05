@@ -25,8 +25,8 @@ function drawHero() {
   });
 
   document.getElementById("hero-gantt").appendChild(row);
-  document.getElementById("hero-status").lastChild.textContent =
-    "FCFS · " + output.results.length + " processes · AWT " + output.summary.awt.toFixed(2) + " ms";
+  document.getElementById("hero-status").textContent =
+    output.results.length + " processes · AWT " + output.summary.awt.toFixed(2) + " ms";
 
   // Reveal left to right, so the chart reads as time passing.
   if (!reduceMotion.matches && row.animate) {

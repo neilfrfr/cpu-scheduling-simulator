@@ -237,7 +237,7 @@ p { text-wrap: pretty; }
   transition: background-color 150ms var(--ease), border-color 150ms var(--ease),
               color 150ms var(--ease), transform 160ms var(--ease-out), box-shadow 150ms var(--ease);
 }
-.btn:active { transform: scale(0.98); }
+.btn:active { transform: scale(0.97); }
 
 .btn-primary { background: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-xs); }
 .btn-secondary { background: var(--secondary); color: var(--secondary-foreground); box-shadow: var(--shadow-xs); }
@@ -282,23 +282,22 @@ p { text-wrap: pretty; }
    Simulator page
    ========================================================= */
 
+/* Inputs side by side on top (process table + algorithm), results full width below */
 .workbench {
   display: grid;
-  grid-template-columns: 400px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
-  align-items: start;
 }
 .config {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: 24px;
-  position: sticky;
-  top: 80px;
+  align-items: start;
 }
 .results-col { min-width: 0; }
 
-@media (max-width: 1080px) {
-  .workbench { grid-template-columns: minmax(0, 1fr); }
-  .config { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); align-items: start; }
+@media (max-width: 900px) {
+  .config { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Table ---------- */
@@ -330,7 +329,16 @@ tbody tr:last-child td { border-bottom: 0; }
 /* Editable input table */
 .input-table td { padding: 6px 4px; }
 .input-table td:first-child,
-.input-table th:first-child { padding-left: 8px; width: 64px; }
+.input-table th:first-child { padding-left: 8px; width: 96px; }
+/* Full column names when there's room, abbreviations on narrow screens */
+.th-short { display: none; }
+@media (max-width: 520px) {
+  .th-long { display: none; }
+  .th-short { display: inline; }
+  .input-table td:first-child,
+  .input-table th:first-child { width: 48px; }
+  .cell-input { min-width: 48px; padding: 0 8px; }
+}
 .input-table th:last-child,
 .input-table td:last-child { width: 40px; text-align: right; padding-right: 4px; }
 
@@ -347,7 +355,8 @@ tbody tr:last-child td { border-bottom: 0; }
 /* Input: rounded-md border bg-input/30 */
 .cell-input {
   width: 100%;
-  min-width: 52px;
+  min-width: 64px;
+  max-width: 200px;
   height: 32px;
   padding: 0 10px;
   font-family: var(--mono);
@@ -419,8 +428,9 @@ tbody tr:last-child td { border-bottom: 0; }
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   cursor: pointer;
-  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease), transform 160ms var(--ease-out);
 }
+.algo-option:active { transform: scale(0.985); }
 /* Radio: 16px circle, primary dot when checked */
 .algo-option input {
   appearance: none;
@@ -692,7 +702,8 @@ tbody tr:last-child td { border-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .btn:active,
-  .icon-btn:active:not(:disabled) { transform: none; }
+  .icon-btn:active:not(:disabled),
+  .algo-option:active { transform: none; }
   .input-table tr.is-new,
   .errors,
   .output {

@@ -44,10 +44,10 @@
             <table class="input-table" id="process-table">
               <thead>
                 <tr>
-                  <th scope="col">PID</th>
-                  <th scope="col"><abbr title="Arrival Time (ms)">AT</abbr> <span class="unit">ms</span></th>
-                  <th scope="col"><abbr title="Burst Time (ms)">BT</abbr> <span class="unit">ms</span></th>
-                  <th scope="col"><abbr title="Priority (1 = highest)">Prio</abbr></th>
+                  <th scope="col"><span class="th-long">Process</span><abbr class="th-short" title="Process">PID</abbr></th>
+                  <th scope="col"><span class="th-long">Arrival Time</span><abbr class="th-short" title="Arrival Time">AT</abbr> <span class="unit">ms</span></th>
+                  <th scope="col"><span class="th-long">Burst Time</span><abbr class="th-short" title="Burst Time">BT</abbr> <span class="unit">ms</span></th>
+                  <th scope="col"><span class="th-long">Priority <span class="unit">1 = highest</span></span><abbr class="th-short" title="Priority, 1 = highest">Prio</abbr></th>
                   <th scope="col"><span class="sr-only">Remove</span></th>
                 </tr>
               </thead>
@@ -59,7 +59,7 @@
             <button type="button" id="add-btn" class="btn btn-ghost">
               <svg class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add process
             </button>
-            <p class="hint">Arrival ≥ 0 · Burst &gt; 0 · Priority 1 = highest</p>
+            <p class="hint">Arrival ≥ 0 · Burst &gt; 0 · Priority and Time Quantum are whole numbers &gt; 0</p>
           </div>
         </section>
 

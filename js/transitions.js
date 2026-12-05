@@ -37,4 +37,46 @@
   window.addEventListener("pageshow", function (event) {
     if (event.persisted) root.classList.remove("is-leaving");
   });
+
+  /* ---------- Reveal on scroll ---------- */
+  // Elements marked data-animate start hidden (only when the "js" class is on <html>)
+  // and ease in the first time they scroll into view. Stagger comes from --i in CSS.
+
+  function settle(el) {
+    // Once revealed, drop the attribute so the element's own hover transitions take over.
+    setTimeout(function () {
+      el.removeAttribute("data-animate");
+      el.classList.remove("is-in");
+    }, 900);
+  }
+
+  function reveal(el) {
+    el.classList.add("is-in");
+    settle(el);
+  }
+
+  const watched = new WeakSet();
+  let observer = null;
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        reveal(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  }
+
+  // Exposed so pages can register content they add later (e.g. simulator results).
+  window.watchReveals = function (scope) {
+    (scope || document).querySelectorAll("[data-animate]").forEach(function (el) {
+      if (watched.has(el)) return;
+      watched.add(el);
+      if (observer) observer.observe(el);
+      else el.removeAttribute("data-animate");
+    });
+  };
+
+  window.watchReveals();
+  root.classList.add("reveal-ready");
 })();

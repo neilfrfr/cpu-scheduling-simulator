@@ -8,6 +8,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Scroll-reveal content starts hidden only while JS is running; if the reveal script never
+       starts, show everything after 2 s. */
+    (function (h) {
+      h.classList.add("js");
+      setTimeout(function () { if (!h.classList.contains("reveal-ready")) h.classList.remove("js"); }, 2000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <nav class="topnav">
@@ -145,13 +153,13 @@
           </div>
 
           <!-- 04 Summary -->
-          <section aria-labelledby="summary-title">
+          <section aria-labelledby="summary-title" data-animate>
             <h3 id="summary-title" class="section-title">Summary</h3>
             <div id="summary" class="summary"></div>
           </section>
 
           <!-- 05 Results -->
-          <section class="card" aria-labelledby="results-title">
+          <section class="card" aria-labelledby="results-title" data-animate style="--i: 1">
             <h3 id="results-title" class="card-title">Results</h3>
             <div class="table-scroll">
               <table class="results-table" id="results-table">

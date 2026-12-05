@@ -108,6 +108,20 @@ main,
   @keyframes page-in-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
+/* ---------- Reveal on scroll (transitions.js) ---------- */
+/* Hidden only while JS runs (.js on <html>); --i staggers siblings. */
+
+.js [data-animate] { opacity: 0; transform: translateY(16px); }
+.js [data-animate].is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-animate] { opacity: 1; transform: none; }
+}
+
 /* ---------- Header / nav ---------- */
 
 .topnav {
@@ -304,6 +318,8 @@ main,
   .icon-btn:hover:not(:disabled) { color: var(--destructive); background: var(--destructive-bg); }
   .algo-option:hover { background: rgba(39, 39, 42, 0.5); }
   tbody tr:hover { background: rgba(39, 39, 42, 0.5); }
+  .summary-item:hover { border-color: #3f3f46; }
+  .gantt-block:not(.idle):hover { filter: brightness(1.12); }
 }
 
 /* =========================================================
@@ -651,6 +667,7 @@ tbody tr:last-child td { border-bottom: 0; }
   align-items: center;
   justify-content: center;
   border-right: 2px solid var(--card);
+  transition: filter 200ms var(--ease);
 }
 .gantt-block:first-child { border-top-left-radius: var(--radius-md); border-bottom-left-radius: var(--radius-md); }
 .gantt-block:last-child { border-right: 0; border-top-right-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md); }
@@ -688,6 +705,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .summary-item {
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;

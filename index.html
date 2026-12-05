@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Scroll-reveal content starts hidden only while JS is running; if the reveal script never
+       starts, show everything after 2 s. */
+    (function (h) {
+      h.classList.add("js");
+      setTimeout(function () { if (!h.classList.contains("reveal-ready")) h.classList.remove("js"); }, 2000);
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
@@ -48,70 +56,73 @@
     </section>
 
     <section id="algorithms" class="block">
-      <h2 class="block-title">Four algorithms</h2>
-      <p class="block-lede">The same six sample processes, scheduled four ways. Each strip is drawn by the
-        simulator's own scheduling code.</p>
+      <h2 class="block-title" data-animate>Four algorithms</h2>
+      <p class="block-lede" data-animate style="--i: 1">The same six sample processes, scheduled four ways. Each strip is drawn by the
+        simulator's own scheduling code. Pick one to see how it decides, step by step.</p>
 
-      <div class="grid-4">
-        <article class="card algo-card">
+      <div class="grid-4 algo-grid" id="algo-grid">
+        <article class="card algo-card" data-algorithm="fcfs" style="--i: 0" data-animate>
           <span class="algo-tag">FCFS</span>
-          <h3>First Come, First Served</h3>
+          <h3><button type="button" class="algo-toggle" aria-expanded="false" aria-controls="algo-detail">First Come, First Served<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
           <p>Earliest arrival runs first, to completion.</p>
           <div class="strip" data-algorithm="fcfs"></div>
         </article>
-        <article class="card algo-card">
+        <article class="card algo-card" data-algorithm="sjf" style="--i: 1" data-animate>
           <span class="algo-tag">SJF</span>
-          <h3>Shortest Job First</h3>
+          <h3><button type="button" class="algo-toggle" aria-expanded="false" aria-controls="algo-detail">Shortest Job First<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
           <p>Shortest burst among arrived processes. Non-preemptive.</p>
           <div class="strip" data-algorithm="sjf"></div>
         </article>
-        <article class="card algo-card">
+        <article class="card algo-card" data-algorithm="priority" style="--i: 2" data-animate>
           <span class="algo-tag">PRIO</span>
-          <h3>Priority</h3>
+          <h3><button type="button" class="algo-toggle" aria-expanded="false" aria-controls="algo-detail">Priority<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
           <p>Lowest priority number runs first. Non-preemptive.</p>
           <div class="strip" data-algorithm="priority"></div>
         </article>
-        <article class="card algo-card">
+        <article class="card algo-card" data-algorithm="rr" style="--i: 3" data-animate>
           <span class="algo-tag">RR</span>
-          <h3>Round Robin</h3>
+          <h3><button type="button" class="algo-toggle" aria-expanded="false" aria-controls="algo-detail">Round Robin<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
           <p>Each process runs up to one time quantum, then requeues.</p>
           <div class="strip" data-algorithm="rr" data-tq="4"></div>
         </article>
+        <div class="algo-detail" id="algo-detail" role="region" aria-label="Algorithm details" data-open="false" inert>
+          <div class="algo-detail-inner" id="algo-detail-inner"></div>
+        </div>
       </div>
     </section>
 
     <section id="rules" class="block split">
       <div>
-        <h2 class="block-title">Rules we follow</h2>
-        <p class="block-lede">Where the textbook leaves a choice, the simulator always makes the same one.</p>
+        <h2 class="block-title" data-animate>Rules we follow</h2>
+        <p class="block-lede" data-animate style="--i: 1">Where the textbook leaves a choice, the simulator always makes the same one.</p>
       </div>
       <ul class="rules">
-        <li><strong>Ties</strong> in FCFS, SJF and Priority go to the earlier arrival time, then the lower process ID.</li>
-        <li><strong>Priority 1</strong> is the highest priority.</li>
-        <li><strong>Round Robin:</strong> processes arriving during a quantum, or exactly when it ends, join the ready
+        <li data-animate style="--i: 0"><strong>Ties</strong> in FCFS, SJF and Priority go to the earlier arrival time, then the lower process ID.</li>
+        <li data-animate style="--i: 1"><strong>Priority 1</strong> is the highest priority.</li>
+        <li data-animate style="--i: 2"><strong>Round Robin:</strong> processes arriving during a quantum, or exactly when it ends, join the ready
           queue before the preempted process is requeued.</li>
-        <li class="rule-idle"><span><strong>Idle CPU time</strong> is shown as an Idle block in the Gantt chart.</span>
+        <li class="rule-idle" data-animate style="--i: 3"><span><strong>Idle CPU time</strong> is shown as an Idle block in the Gantt chart.</span>
           <span class="idle-sample" aria-hidden="true">Idle</span></li>
       </ul>
     </section>
 
     <section class="block">
-      <h2 class="block-title">The numbers</h2>
-      <p class="block-lede">All times are in ms. Averages are shown to two decimal places.</p>
+      <h2 class="block-title" data-animate>The numbers</h2>
+      <p class="block-lede" data-animate style="--i: 1">All times are in ms. Averages are shown to two decimal places.</p>
       <dl class="formulas">
-        <div>
+        <div data-animate style="--i: 0">
           <dt>Turnaround Time</dt>
           <dd><span class="formula-key">TAT</span> = CT − AT</dd>
         </div>
-        <div>
+        <div data-animate style="--i: 1">
           <dt>Waiting Time</dt>
           <dd><span class="formula-key">WT</span> = TAT − BT</dd>
         </div>
-        <div>
+        <div data-animate style="--i: 2">
           <dt>Average Waiting Time</dt>
           <dd><span class="formula-key">AWT</span> = ΣWT ÷ n</dd>
         </div>
-        <div>
+        <div data-animate style="--i: 3">
           <dt>Average Turnaround Time</dt>
           <dd><span class="formula-key">ATAT</span> = ΣTAT ÷ n</dd>
         </div>
@@ -119,17 +130,17 @@
     </section>
 
     <section id="how-it-works" class="block">
-      <h2 class="block-title">Three steps</h2>
+      <h2 class="block-title" data-animate>Three steps</h2>
       <ol class="steps">
-        <li>
+        <li data-animate style="--i: 0">
           <h3>Enter processes</h3>
           <p>Arrival time, burst time and priority for each process. IDs P1, P2, … are assigned for you.</p>
         </li>
-        <li>
+        <li data-animate style="--i: 1">
           <h3>Choose an algorithm</h3>
           <p>FCFS, SJF, Priority or Round Robin. Round Robin also asks for a time quantum.</p>
         </li>
-        <li>
+        <li data-animate style="--i: 2">
           <h3>Run and read</h3>
           <p>Get the Gantt chart, each process's CT, TAT and WT, and the totals and averages.</p>
         </li>
@@ -137,7 +148,7 @@
     </section>
 
     <section class="block">
-      <div class="card cta">
+      <div class="card cta" data-animate>
         <h2 class="cta-title">Ready to schedule?</h2>
         <p class="cta-lede">The sample processes are already loaded. Press Enter to run them.</p>
         <a href="simulator.html" class="btn btn-primary btn-lg">Open simulator</a>

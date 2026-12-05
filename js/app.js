@@ -415,4 +415,10 @@ document.querySelector("main").addEventListener("keydown", function (event) {
 });
 
 loadSample();
+
+// The landing page links here as simulator.html?algo=sjf (etc.) to preselect an algorithm.
+const requested = new URLSearchParams(location.search).get("algo");
+if (requested && ALGORITHM_NAMES[requested]) {
+  document.querySelector('input[name="algorithm"][value="' + requested + '"]').checked = true;
+}
 syncAlgorithmUI();
